@@ -9,8 +9,25 @@ async function get(url){
  return r.text()
 }
 async function run(name,fn){try{await fn();sources.push(name)}catch(e){console.warn(name,e.message)}}
-const known=new Set(extra.map(x=>x[4]))
-function add(x){if(!known.has(x[4])&&x[5]>='2020-01-01'&&x[5]<=end){known.add(x[4]);extra.push(x)}}
+const norm=u=>u.replace(/([?&])(?:utm_[^&]+|input=[^&]+|section=[^&]+)/g,'').replace('/amp/view/','/view/')
+const known=new Set(extra.flatMap(x=>[x[4],...(x[8]||[]).map(l=>l[0])]).map(norm))
+const compact=t=>t.toLowerCase().replace(/\[[^\]]+\]|\(종합[^)]*\)|[\s\p{P}]/gu,'')
+function add(x){
+ if(!x[4]?.startsWith('https://')||!x[5]||x[5]<'2020-01-01'||x[5]>end)return
+ let found=extra.find(r=>norm(r[4])===norm(x[4])&&r[1]===x[1])
+ if(!found&&!known.has(norm(x[4]))){
+ let title=compact(x[1])
+ let possible=extra.filter(r=>r[3]===x[3]&&r[2]===x[2]&&Math.abs(Date.parse(r[5])-Date.parse(x[5]))<=10*86400000&&
+ (compact(r[1])===title||r[3]==='대한민국'&&compact(r[1]).length>=4&&title.includes(compact(r[1]))&&!/재차|추가 유출|두 번째|또다시|재발/.test(x[1])))
+ if(possible.length===1)found=possible[0]
+ else{found=x;extra.push(x);known.add(norm(x[4]))}
+ }
+ if(!found)return
+ for(let [u,day] of [[x[4],x[5]],...x[8]||[]]){
+ if(!u.startsWith('https://')||known.has(norm(u)))continue
+ ;(found[8]??=[]).push([u,day]);known.add(norm(u))
+ }
+}
 for(let x of snapshot.extra||[])if(!x[7])add(x)
 await run('이전 기록',async()=>{
  let old=read(await get('https://leejinho970715-star.github.io/hacking_list/data.js'))
@@ -44,6 +61,7 @@ const regions=new Intl.DisplayNames('ko',{type:'region'})
 const codes='KR US JP CN GB DE FR IN CA AU NZ ID SG IT NL ES UA BR MX ZA PH SE CH TW HK PL BE TH VN IL IR TR RU AR MY PK BD AE SA NG AT FI DK NO IE PT'.split(' ')
 const en=new Intl.DisplayNames('en',{type:'region'})
 function locate(title){
+ if(extra.some(x=>x[3]==='대한민국'&&x[1].length>=4&&title.includes(x[1])))return '대한민국'
  if(/웅진씽크빅|서울대 텝스|동성제약|포스코이앤씨|티머니모빌리티|현대차증권|투어비스|카카오|네이버|SK텔레콤|LG유플러스|한국전력|국내 기업|국내 병원|South Korean?/i.test(title))return '대한민국'
  if(/Polish energy/.test(title))return '폴란드'
  const hits=codes.filter(c=>title.includes(regions.of(c))||new RegExp('\\b'+en.of(c)+'\\b','i').test(title))

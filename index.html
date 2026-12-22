@@ -27,30 +27,110 @@ select{max-width:100%}time{font-size:13px}time small{font-size:11px;color:#a3ae9
 form{margin:20px 0}#list{min-height:130px}
 @media(max-width:850px){.helix{display:none}footer .helix{display:block}select{flex:1 1 26%;min-width:92px}summary{grid-template-columns:1fr auto auto}summary span:last-of-type{display:block;grid-area:3/1/4/3;color:#a9b4a0;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{word-break:keep-all;overflow-wrap:anywhere}
+header{position:fixed;inset:0 0 auto;height:76px;padding:0 4vw;background:transparent;border:0;transition:.4s;z-index:20}body.scrolled header{background:#060806dc;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff14}
+header strong{margin-right:auto}header a{font-weight:bold;margin-left:2.5vw}header a:last-child{padding:12px 20px;border:1px solid #fff6;border-radius:40px}
+section{height:100svh;min-height:510px;background:radial-gradient(ellipse at 68% 50%,#527713 0%,#16290d 29%,#071009 52%,#020403 80%);padding:0;isolation:isolate}
+section:before{background:linear-gradient(10deg,#030803b5,transparent 43%);z-index:0}
+section canvas{width:min(102vw,134svh);height:auto;top:48%;right:32%;transform:translate(50%,-50%);opacity:1;z-index:-1;filter:drop-shadow(0 0 32px #afff3360)}
+section .lead{position:absolute;top:max(100px,15%);left:4%;font-size:clamp(17px,1.62vw,32px);font-weight:600;line-height:1.55;letter-spacing:-.045em;text-shadow:0 2px 16px #000}
+h1{font-size:min(23vw,34svh);position:absolute;bottom:8%;left:0;width:100%;margin:0;text-align:center;white-space:nowrap;line-height:1.13;letter-spacing:-.07em;font-weight:600;color:white}
+.lead div,h1{overflow:hidden}.lead span,h1 span{display:block;animation:rise 1s cubic-bezier(.2,.72,.2,1) both}.lead div+div span{animation-delay:.12s}h1 span{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(110%)}}
+section a{position:absolute;right:4%;bottom:3%;background:transparent;color:white;font-size:13px;padding:5px}
+#lens{width:31vw;aspect-ratio:1;position:absolute;pointer-events:none;backdrop-filter:blur(15px);mask-image:radial-gradient(black,transparent 70%);transform:translate(-50%,-50%);opacity:0}
+#intro{height:170svh;background:radial-gradient(ellipse at 50%,#17240e,transparent 56%)}
+#intro>div{position:sticky;top:0;height:100svh;display:grid;place-content:center;text-align:center;gap:.22em;font-size:clamp(21px,4.2vw,86px);line-height:1.3;letter-spacing:-.065em;font-weight:bold}
+#topics{padding:100px 0 10vw;overflow:hidden;scroll-margin:60px}
+#topics h2{font-size:clamp(40px,6vw,110px);letter-spacing:-.065em;margin:0 5vw 44px}
+#topics h2 small{display:block;margin-bottom:20px;letter-spacing:1px}
+#rail{display:flex;gap:1.6vw;padding:10px 5vw 26px;overflow:auto;scroll-snap-type:x mandatory;scroll-padding:5vw;scrollbar-color:#91b634 #191e19;scrollbar-width:thin}
+#rail button{flex:0 0 clamp(260px,29vw,530px);aspect-ratio:1.18;scroll-snap-align:start;background:linear-gradient(145deg,#20271c,#0c0e0c);border-radius:28px;display:flex;flex-direction:column;justify-content:space-between;align-items:start;text-align:left;padding:clamp(24px,2.8vw,48px);transition:.4s;position:relative;overflow:hidden;isolation:isolate}
+#rail button:before{content:'';position:absolute;inset:23% -14% -30% 24%;z-index:-1;background:repeating-radial-gradient(ellipse,#adfe322e 0 1px,transparent 2px 11px);transform:rotate(-35deg) scaleY(.68);transition:.65s}
+#rail button:hover:before{transform:rotate(20deg);filter:invert(1)}
+#rail button:is(:focus-visible,:hover){color:#0c1104;background:var(--g);transform:translateY(-7px)}
+#rail button span{border-radius:30px;border:1px solid;padding:6px 14px;font:14px Arial}
+#rail button strong{font:600 clamp(24px,2.5vw,48px)/1.15 Arial;letter-spacing:-.06em}
+form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+form input{grid-column:span 5}form #reset{grid-column:6;grid-row:1}
+form>*{min-width:0;width:100%;font-family:inherit}
+summary>*{min-width:0}details p{white-space:pre-line}
+details p a{display:block;padding:9px 0;text-decoration:none;border-top:1px solid #ffffff1a;overflow-wrap:anywhere}
+#board{scroll-margin:76px}
+footer>div:first-child{max-width:100%;min-width:0}
+@media(max-width:1000px){
+form{grid-template-columns:repeat(3,minmax(0,1fr))}form input{grid-column:span 2}form #reset{grid-column:3}
+.head{display:none}
+details summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;grid-template-areas:"title title icon" "time country country" "kind action action";gap:10px;padding:21px 4px}
+details summary:hover{padding-left:4px}
+details summary span:first-of-type{grid-area:title;font-size:18px;line-height:1.5}
+details summary time{grid-area:time}details summary em{grid-area:kind}
+details summary span:nth-of-type(2){grid-area:country}
+details summary span:last-of-type{display:block;grid-area:action;font-size:14px;color:#b0b8ab}
+details summary b{grid-area:icon}
+header{height:64px;gap:10px;font-size:14px}header a{margin:0}
+section canvas{width:128vw;right:42%;top:49%}
+#topics{padding-top:70px}#rail{gap:16px}
+}
+@media(max-width:620px){
+header strong{font-size:18px}header img{width:25px}header a:nth-child(2){display:none}header a:last-child{padding:8px 10px}
+section canvas{width:min(152vw,80svh);right:49%;top:50%}h1{bottom:8%;font-size:22vw}
+#intro{height:145svh}#intro>div{font-size:5.3vw}
+#topics h2{margin-bottom:26px}#rail button{flex-basis:76vw}
+#scope{display:grid;grid-template-columns:1fr 1fr}#scope button{padding:12px 3px;font-size:14px}
+form{gap:6px}form select{font-size:13px;padding:12px 2px}form input{font-size:16px}
+details summary{font-size:14px}details p{padding:0 5px 18px}time small{display:block}
+nav{display:flex;justify-content:space-between;margin:26px 0;align-items:center}
+footer{font-size:13px}.bar{gap:0}footer .helix{transform:none}
+}
+@media(prefers-reduced-motion:reduce){#intro{height:auto}#intro>div{position:static;height:58svh}#lens{display:none}}
 </style>
-<header><strong><img src="mark.svg"> HAXLAB</strong><a href="#board">사고 기록 ↓</a><a href="#policy">자료 기준 ↗</a></header>
-<section><canvas width="900" height="900" style="object-fit:contain"></canvas><small>● CYBER SECURITY &nbsp; / &nbsp; 01</small><h1>THREAT<br><b>ARCHIVE</b></h1><div>한국과 세계의 사이버 사고 기록</div><a href="#board">사례 탐색　↓</a></section>
+<header><strong><img alt="" src="mark.svg"> HAXLAB</strong><a href="#topics">피해 유형</a><a href="#board">사고 기록</a><a href="#policy">자료 기준 ↗</a></header>
+<section><canvas width="900" height="900" aria-hidden="true"></canvas><div id="lens"></div>
+<div class="lead"><div><span>한국과 세계의 해킹 피해를</span></div><div><span>공식 발표와 보도로 확인합니다.</span></div></div>
+<h1><span>HAXLAB</span></h1><a href="#board">사고 기록 바로가기 ↓</a></section>
+<div id="intro"><div><span>하나의 사건을 다룬</span><span>여러 보도와 조사 결과를</span><span><b>한곳에서 확인하세요.</b></span></div></div>
+<div id="topics"><h2><small>01　/　INCIDENT TYPES</small>피해 유형별로 보기</h2><div id="rail"></div></div>
 <main id="board"><div class="bar"><h2>해킹 피해 사례 <small id="total"></small></h2><div class="helix" aria-hidden="true"></div><small id="stamp"></small></div>
 <div id="scope"><button id="home">대한민국</button><button id="global">전 세계</button></div>
-<p>기본 조회는 사고일을 사용하며, 미상인 경우 발표일 또는 자료 등록일을 사용합니다. 기록을 열면 원문과 날짜 구분을 확인할 수 있습니다.</p>
+<p>기본 조회는 사고일을 사용하며, 미상인 경우 발표일 또는 자료 등록일을 사용합니다.<br>기록을 열면 원문과 날짜 구분을 확인할 수 있습니다.</p>
 <form><input type="search" aria-label="검색" placeholder="기관명, 국가, 피해 유형 검색"><select aria-label="연도"><option value="">전체 연도</option></select><select aria-label="월"><option value="">전체 월</option></select><select aria-label="일"><option value="">전체 일</option></select><select id="country" aria-label="국가"><option value="">전체 국가·지역</option></select><select id="kind" aria-label="피해 유형"><option value="">전체 유형</option></select><select id="basis" aria-label="날짜 기준"><option value="">대표일</option><option value="date">사고일</option><option value="report">발표·등록일</option></select><button type="button" id="reset">초기화</button></form>
 <div class="head">기준일<span>피해 기관 · 사건</span><span>피해 유형</span><span>국가</span><span>대처 유형</span></div><div id="list">자료를 불러오는 중입니다.</div><nav><button id="prev">← 이전</button>　<span id="page"></span>　<button id="next">다음 →</button></nav></main>
-<footer id="policy"><div>자료 기준 · 한국 개인정보보호위원회, 미국 워싱턴주, 싱가포르 PDPC, 보안뉴스, BleepingComputer 등<br>국가는 피해 대상 또는 규제기관 관할 기준입니다. 동일 사건에 여러 보도·처분 기록이 있을 수 있습니다.<br>국제 과거 자료는 <a href="https://zenodo.org/records/14965395">Zettl-Schabath 외, EuRepoC Global Dataset 1.3</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>)에서 선별·번역했습니다. 국제 자료 중 월 1일로 기록된 날짜는 미상 처리했습니다.<br><span id="feeds"></span></div><div class="helix" aria-hidden="true"></div><a href="#">맨 위로 ↑</a></footer>
+<footer id="policy"><div>자료 기준 · 한국 개인정보보호위원회, KISA, 과기정통부, 경찰청, 연합뉴스, 미국 워싱턴주, 싱가포르 PDPC, 보안뉴스, BleepingComputer 등<br>국가는 피해 대상 또는 규제기관 관할 기준입니다.<br>같은 사건으로 확인된 보도와 처분은 한 항목에 묶었습니다.<br>국제 과거 자료는 <a href="https://zenodo.org/records/14965395">Zettl-Schabath 외, EuRepoC Global Dataset 1.3</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>)에서 선별·번역했습니다.<br>국제 자료 중 월 1일로 기록된 날짜는 미상 처리했습니다.<br><span id="feeds"></span></div><div class="helix" aria-hidden="true"></div><a href="#">맨 위로 ↑</a></footer>
 <script src="data.js"></script><script>
 const c=document.querySelector('canvas'),ctx=c.getContext('2d'),reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches
+const hero=document.querySelector('section'),lens=document.getElementById('lens')
+let mx=0,my=0,running=false
+hero.onpointermove=e=>{if(reduceMotion||e.pointerType==='touch')return
+mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5
+lens.style.cssText='opacity:1;left:'+e.clientX+'px;top:'+(e.clientY-hero.getBoundingClientRect().top)+'px'}
+hero.onpointerleave=()=>{lens.style.opacity=0;mx=my=0}
 function frame(t){
-ctx.clearRect(0,0,900,900)
-let a=reduceMotion?0:t*.00017+scrollY*.002
-for(let i=0;i<136;i++){
-let u=i*Math.PI/68
+let a=reduceMotion?1:t*.00032,ease=reduceMotion?1:Math.min(1,t/2000)
+ctx.clearRect(0,0,900,900);ctx.save();ctx.translate(450+mx*28,450+my*28);ctx.rotate(.24+.17*Math.sin(a)+scrollY*.00065)
+ctx.globalCompositeOperation='lighter'
+for(let j=0;j<116;j++){
+let f=j/116,k=.24+f*.76,ang=.69*Math.sin(f*4+a)*(.45+f*.3)+(1-ease)*f*2
 ctx.beginPath()
-for(let j=0;j<=88;j++){
-let v=j*Math.PI/44,r=265+108*Math.cos(v)+28*Math.sin(5*u+a*4),x=r*Math.cos(u+a),y=r*Math.sin(u+a),z=108*Math.sin(v)
-let X=450+x*.85+y*.32+z*.42,Y=450-x*.52+y*.52+z*.68
-j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}
-ctx.strokeStyle='rgba(178,255,28,'+(.48+.38*Math.cos(u+a))+')';ctx.lineWidth=1.7;ctx.stroke()}
-if(!reduceMotion&&scrollY<innerHeight)requestAnimationFrame(frame);else running=false}
-let running=true;frame(0);onscroll=()=>{if(!running&&!reduceMotion&&scrollY<innerHeight){running=true;requestAnimationFrame(frame)}}
+for(let i=0;i<=180;i++){
+let v=i*Math.PI/90,l=1-.76*ease*Math.abs(Math.sin(2*v))**.74
+let r=(386+25*Math.sin(a*2+v*3+f*4))*k*l
+let x=r*Math.cos(v+ang),y=r*Math.sin(v+ang)
+ctx.lineTo(x,y*(.88+.12*Math.cos(a+f*4)))}
+ctx.closePath();ctx.lineWidth=1.3+1.7*f
+ctx.strokeStyle='rgba(149,253,36,'+(.09+.46*Math.pow(Math.cos(f*7+a),8))+')';ctx.stroke()}
+ctx.restore()
+if(!reduceMotion&&scrollY<hero.offsetHeight){running=true;requestAnimationFrame(frame)}else running=false}
+const lines=[...document.querySelectorAll('#intro span')],story=document.getElementById('intro')
+function scrollFx(){
+document.body.classList.toggle('scrolled',scrollY>60)
+if(reduceMotion)return
+let v=story.getBoundingClientRect().top/innerHeight
+if(v<1&&v>-1.8)lines.forEach((line,i)=>{let x=Math.max(0,Math.min(1,(.63-v-i*.17)*2.5,(1.1+v+i*.06)*3))
+line.style.cssText='opacity:'+x+';filter:blur('+(1-x)*12+'px);transform:translateY('+(1-x)*44+'px)'})
+if(!running&&scrollY<hero.offsetHeight)frame(performance.now())}
+scrollFx();if(reduceMotion)frame(0)
+addEventListener('scroll',scrollFx,{passive:true})
 const $=id=>document.getElementById(id),none='정보 없음',f=document.querySelector('form'),[q,y,m,d]=f.elements
 if(!window.archive){$('list').textContent='자료를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';throw Error('archive')}
 const {rows,end}=window.archive
@@ -60,15 +140,21 @@ y.add(new Option(none,'?'))
 for(let i=1;i<=31;i++){let n=String(i).padStart(2,'0');if(i<=12)m.add(new Option(i+'월',n));d.add(new Option(i+'일',n))}
 rows.push(['2024-06-03','Synnovis','Ransomware',null,'2024-06-14'])
 let data=rows.map(([date,name,type,id,report,count])=>({date,name:name||none,type:({Phishing:'피싱',Malware:'악성코드',Ransomware:'랜섬웨어',Skimmers:'카드 스키밍',Other:'기타 사이버 공격'})[type]||none,id,report,count,country:id?'미국':'영국',action:id?'당국 신고':'타 병원 진료 지원'})).sort((a,b)=>(b.date||'').localeCompare(a.date||''))
-for(let [date,name,type,country,url,report,action,ref] of window.archive.extra||[])data.push({date,name:name||none,type:type||none,country:country||none,url,report,action:action||none,ref})
+for(let [date,name,type,country,url,report,action,ref,links=[]] of window.archive.extra||[])data.push({date,name:name||none,type:type||none,country:country||none,url,report,action:action||none,ref,links})
 const co=$('country'),ty=$('kind'),basis=$('basis')
 for(let [el,key] of [[co,'country'],[ty,'type']])for(let v of [...new Set(data.map(r=>r[key]))].sort((a,b)=>a.localeCompare(b,'ko')))el.add(new Option(v,v))
+for(let t of ['개인정보 유출','랜섬웨어','데이터 탈취','시스템 침해','서비스 장애','가상자산 피해','피싱']){
+let el=document.createElement('button')
+el.innerHTML='<span>전 세계 · '+data.filter(r=>r.type===t).length+'건</span><strong>'+t+' ↗</strong>'
+el.onclick=()=>{f.reset();co.value='';ty.value=t;f.oninput();$('board').scrollIntoView()}
+$('rail').append(el)}
 const korea='대한민국'
 if(data.some(r=>r.country===korea))co.value=korea
 $('feeds').textContent='최근 조회 성공 · '+(window.archive.sources||['워싱턴주']).join(' / ')
 for(let node of document.querySelectorAll('.helix'))for(let i=0;i<17;i++){let ring=document.createElement('i');ring.style.setProperty('--i',i);node.append(ring)}
 if(!reduceMotion) $('board').onpointermove=e=>{let box=$('board').getBoundingClientRect();$('board').style.setProperty('--x',e.clientX+'px');$('board').style.setProperty('--y',e.clientY-box.top+'px')}
-const key=r=>basis.value?r[basis.value]:(r.date||r.report)
+const matches=k=>y.value==='?'?!k:(!y.value||k.startsWith(y.value))&&(!m.value||k.slice(5,7)===m.value)&&(!d.value||k.endsWith(d.value))
+const key=r=>basis.value==='report'?[r.report,...(r.links||[]).map(x=>x[1])].filter(Boolean).sort().reverse().find(matches)||r.report:basis.value?r.date:r.date||r.report
 let p=0
 function show(){
 $('home').className=co.value===korea?'on':''
@@ -86,7 +172,8 @@ for(let r of result.slice(p*15,p*15+15)){
 let e=document.createElement('details')
 e.innerHTML='<summary><time></time><span></span><em></em><span></span><span></span><b>＋</b></summary><p><span></span><br><a target="_blank" rel="noopener"></a></p>'
 ;[key(r)||none,r.name,r.type,r.country,r.action].forEach((v,i)=>e.firstChild.children[i].textContent=v)
-e.querySelector('p span').textContent=r.id?'워싱턴주 신고일 '+r.report+' · 피해 주민 '+(r.count?Number(r.count).toLocaleString()+'명':none)+' · 기술적 대응 '+none:'혈액 검사 서비스 차질로 긴급 수술을 다른 병원에서 받을 수 있도록 조정했습니다. 발표일 '+r.report
+e.querySelector('p span').textContent=r.id?'워싱턴주 신고일 '+r.report+' · 피해 주민 '+(r.count?Number(r.count).toLocaleString()+'명':none)+' · 기술적 대응 '+none:'혈액 검사 서비스 차질로 긴급 수술을 다른 병원에서 받을 수 있도록 조정했습니다.\n발표일 '+r.report
+if(r.links?.length)e.querySelector('summary span').textContent+='  ·  근거 '+(r.links.length+1)+'건'
 let caption=document.createElement('small')
 caption.textContent=' '+(basis.value==='report'||(!basis.value&&!r.date)?(r.ref?'등록':'발표·신고'):'사고')
 e.querySelector('time').append(caption)
@@ -94,7 +181,13 @@ let a=e.querySelector('a');a.textContent=r.id?'워싱턴주 공식 신고 기록
 a.href=r.id?'https://data.wa.gov/resource/sb4j-ca4h.json?id='+encodeURIComponent(r.id):'https://www.england.nhs.uk/london/2024/06/14/update-on-cyber-incident-clinical-impact-in-south-east-london-friday-14-june-2024/'
 if(r.url){
  e.querySelector('p span').textContent='사고일 '+(r.date||none)+' · '+(r.ref?'자료 등록일 ':'발표일 ')+(r.report||none)+' · 대처 '+r.action+(r.ref?' · '+r.ref:'')
- a.href=r.url;a.textContent=new URL(r.url).hostname.replace(/^www\./,'')+' 원문 ↗'
+ let sources=[[r.url,r.report],...r.links]
+for(let [i,[url,when]] of sources.entries()){
+let el=i?a.cloneNode(false):a,host=new URL(url).hostname.replace(/^www\./,'')
+let label=host.endsWith('yna.co.kr')?'연합뉴스':host.endsWith('korea.kr')?'대한민국 정책브리핑':({'pipc.go.kr':'개인정보보호위원회','kisa.or.kr':'한국인터넷진흥원','police.go.kr':'경찰청','msit.go.kr':'과학기술정보통신부','boannews.com':'보안뉴스','newsis.com':'뉴시스'})[host]||host
+el.href=url;el.textContent=(i+1)+'. '+label+' · '+(when||none)+(i===0&&r.ref?' 등록':'')+' ↗'
+if(i)e.querySelector('p').append(el)
+}
 }
 $('list').append(e)}
 $('page').textContent=(result.length?p+1:0)+' / '+Math.ceil(result.length/15)
