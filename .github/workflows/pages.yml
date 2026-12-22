@@ -12,6 +12,9 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: node update.mjs
       - run: mkdir public && cp index.html *.svg *.png data.js public/
       - uses: actions/upload-pages-artifact@v3
         with:

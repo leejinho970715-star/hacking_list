@@ -7,23 +7,13 @@ on:
     branches: [main]
     paths: ['index.html','update.mjs','.github/workflows/daily.yml']
 permissions:
-  contents: write
+  contents: read
   actions: write
 concurrency: archive
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: main
-      - run: node update.mjs
-      - run: |
-          git config user.name github-actions
-          git config user.email github-actions[bot]@users.noreply.github.com
-          git add data.js
-          git diff --cached --quiet || git commit -m "Daily refresh"
-          git push origin HEAD:main HEAD:gh-pages
-          gh workflow run pages.yml --ref gh-pages
+      - run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref gh-pages
         env:
           GH_TOKEN: ${{ github.token }}
