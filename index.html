@@ -52,14 +52,14 @@ section a{position:absolute;right:4%;bottom:3%;background:transparent;color:whit
 #rail button span{border-radius:30px;border:1px solid;padding:6px 14px;font:14px Arial}
 #rail button strong{font:600 clamp(24px,2.5vw,48px)/1.15 Arial;letter-spacing:-.06em}
 form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-form input{grid-column:span 5}form #reset{grid-column:6;grid-row:1}
+form input{grid-column:span 5}form #clearFilters{grid-column:6;grid-row:1}
 form>*{min-width:0;width:100%;font-family:inherit}
 summary>*{min-width:0}details p{white-space:pre-line}
 details p a{display:block;padding:9px 0;text-decoration:none;border-top:1px solid #ffffff1a;overflow-wrap:anywhere}
 #board{scroll-margin:76px}
 footer>div:first-child{max-width:100%;min-width:0}
 @media(max-width:1000px){
-form{grid-template-columns:repeat(3,minmax(0,1fr))}form input{grid-column:span 2}form #reset{grid-column:3}
+form{grid-template-columns:repeat(3,minmax(0,1fr))}form input{grid-column:span 2}form #clearFilters{grid-column:3}
 .head{display:none}
 details summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;grid-template-areas:"title title icon" "time country country" "kind action action";gap:10px;padding:21px 4px}
 details summary:hover{padding-left:4px}
@@ -94,7 +94,7 @@ footer{font-size:13px}.bar{gap:0}footer .helix{transform:none}
 <main id="board"><div class="bar"><h2>해킹 피해 사례 <small id="total"></small></h2><div class="helix" aria-hidden="true"></div><small id="stamp"></small></div>
 <div id="scope"><button id="home">대한민국</button><button id="global">전 세계</button></div>
 <p>기본 조회는 사고일을 사용하며, 미상인 경우 발표일 또는 자료 등록일을 사용합니다.<br>기록을 열면 원문과 날짜 구분을 확인할 수 있습니다.</p>
-<form><input type="search" aria-label="검색" placeholder="기관명, 국가, 피해 유형 검색"><select aria-label="연도"><option value="">전체 연도</option></select><select aria-label="월"><option value="">전체 월</option></select><select aria-label="일"><option value="">전체 일</option></select><select id="country" aria-label="국가"><option value="">전체 국가·지역</option></select><select id="kind" aria-label="피해 유형"><option value="">전체 유형</option></select><select id="basis" aria-label="날짜 기준"><option value="">대표일</option><option value="date">사고일</option><option value="report">발표·등록일</option></select><button type="button" id="reset">초기화</button></form>
+<form><input type="search" aria-label="검색" placeholder="기관명, 국가, 피해 유형 검색"><select aria-label="연도"><option value="">전체 연도</option></select><select aria-label="월"><option value="">전체 월</option></select><select aria-label="일"><option value="">전체 일</option></select><select id="country" aria-label="국가"><option value="">전체 국가·지역</option></select><select id="kind" aria-label="피해 유형"><option value="">전체 유형</option></select><select id="basis" aria-label="날짜 기준"><option value="">대표일</option><option value="date">사고일</option><option value="report">발표·등록일</option></select><button type="button" id="clearFilters">초기화</button></form>
 <div class="head">기준일<span>피해 기관 · 사건</span><span>피해 유형</span><span>국가</span><span>대처 유형</span></div><div id="list">자료를 불러오는 중입니다.</div><nav><button id="prev">← 이전</button>　<span id="page"></span>　<button id="next">다음 →</button></nav></main>
 <footer id="policy"><div>자료 기준 · 한국 개인정보보호위원회, KISA, 과기정통부, 경찰청, 연합뉴스, 미국 워싱턴주, 싱가포르 PDPC, 보안뉴스, BleepingComputer 등<br>국가는 피해 대상 또는 규제기관 관할 기준입니다.<br>같은 사건으로 확인된 보도와 처분은 한 항목에 묶었습니다.<br>국제 과거 자료는 <a href="https://zenodo.org/records/14965395">Zettl-Schabath 외, EuRepoC Global Dataset 1.3</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>)에서 선별·번역했습니다.<br>국제 자료 중 월 1일로 기록된 날짜는 미상 처리했습니다.<br><span id="feeds"></span></div><div class="helix" aria-hidden="true"></div><a href="#">맨 위로 ↑</a></footer>
 <script src="data.js"></script><script>
@@ -180,7 +180,7 @@ e.querySelector('time').append(caption)
 let a=e.querySelector('a');a.textContent=r.id?'워싱턴주 공식 신고 기록 ↗':'NHS 공식 발표 ↗'
 a.href=r.id?'https://data.wa.gov/resource/sb4j-ca4h.json?id='+encodeURIComponent(r.id):'https://www.england.nhs.uk/london/2024/06/14/update-on-cyber-incident-clinical-impact-in-south-east-london-friday-14-june-2024/'
 if(r.url){
- e.querySelector('p span').textContent='사고일 '+(r.date||none)+' · '+(r.ref?'자료 등록일 ':'발표일 ')+(r.report||none)+' · 대처 '+r.action+(r.ref?' · '+r.ref:'')
+ e.querySelector('p span').textContent='사고일 '+(r.date||none)+'\n'+(r.ref?'자료 등록일 ':'발표일 ')+(r.report||none)+'\n대처 '+r.action+(r.ref?' · '+r.ref:'')
  let sources=[[r.url,r.report],...r.links]
 for(let [i,[url,when]] of sources.entries()){
 let el=i?a.cloneNode(false):a,host=new URL(url).hostname.replace(/^www\./,'')
@@ -194,7 +194,7 @@ $('page').textContent=(result.length?p+1:0)+' / '+Math.ceil(result.length/15)
 $('prev').disabled=!p;$('next').disabled=(p+1)*15>=result.length}
 f.oninput=()=>{p=0;m.disabled=d.disabled=y.value==='?';if(m.disabled)m.value=d.value='';show()}
 f.onsubmit=e=>e.preventDefault()
-$('reset').onclick=()=>{f.reset();co.value=korea;f.oninput()}
+$('clearFilters').onclick=()=>{f.reset();co.value=korea;f.oninput()}
 $('home').onclick=()=>{co.value=korea;f.oninput()}
 $('global').onclick=()=>{co.value='';f.oninput()}
 
