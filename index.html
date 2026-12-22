@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HAXLAB — 해킹 피해 기록</title><link rel="icon" href="mark.svg"><meta property="og:image" content="https://leejinho970715-star.github.io/hacking_list/og.png"><meta property="og:title" content="HAXLAB | 해킹 피해 기록">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark;--g:#baff23}body{margin:0;background:#060706;color:#f5f6f1;font:16px Arial,'Malgun Gothic',sans-serif}header,section,main,footer{padding:0 6vw}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{height:72px;border-bottom:1px solid #252825;position:sticky;top:0;background:#060706ef;z-index:4}strong{font-size:22px;letter-spacing:-1px}img{vertical-align:middle;width:30px}a{color:inherit;text-decoration:none}a:hover,b,small,summary:hover{color:var(--g)}section{height:72vh;min-height:490px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:start}canvas{position:absolute;right:-3%;width:57%;height:100%;z-index:-1}h1{font-size:clamp(64px,10vw,170px);line-height:.84;letter-spacing:-.08em;margin:32px 0}small,button,time{font:14px monospace}section a,button{background:var(--g);color:black;border-radius:40px;padding:15px 24px;font-weight:bold;margin-top:24px}section a:hover,button:hover{background:white;color:black}main{scroll-margin:72px;border-top:1px solid #333;padding-top:32px}h2{font-size:36px;letter-spacing:-2px;margin:12px 0}p,footer{color:#adb2a8;line-height:1.8;font-size:14px}form{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0}select,input,button{cursor:pointer;padding:13px;border:1px solid #353934;border-radius:8px;background:#141614;color:white;font-size:15px;margin:0}input{flex:1;min-width:155px}summary,.head{display:grid;grid-template-columns:130px 1fr 140px 85px 150px 24px;align-items:center;gap:12px;padding:23px 10px;cursor:pointer;transition:.25s;overflow-wrap:anywhere}summary::-webkit-details-marker{display:none}summary:hover,details[open]{background:#11150e}summary:hover{padding-left:18px}.head{font-size:13px;color:#91988e;cursor:auto}details,footer{border-top:1px solid #292c27}details p{padding:0 16px 24px}details a{color:var(--g);text-decoration:underline}details[open] b{transform:rotate(45deg)}nav{text-align:center;margin:35px}footer{padding-block:32px}em{font-style:normal;color:var(--g);font-size:14px}
+@media(max-width:850px){summary{grid-template-columns:1fr auto auto;gap:9px;font-size:14px}summary span:first-of-type{grid-area:1/1/2/4;font-size:17px}summary span:last-of-type,.head{display:none}summary b{grid-area:3/3}canvas{width:100%;right:-32%;opacity:.6}section{height:65vh}input{flex-basis:100%}select,button{padding:10px}h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<header><strong><img src="mark.svg"> HAXLAB</strong><a href="#board">사고 기록 ↓</a><a href="#policy">자료 기준 ↗</a></header>
+<section><canvas width="900" height="900" style="object-fit:contain"></canvas><small>● CYBER SECURITY &nbsp; / &nbsp; 01</small><h1>THREAT<br><b>ARCHIVE</b></h1><div>공식 자료로 확인하는 해킹 피해 기록</div><a href="#board">사례 탐색　↓</a></section>
+<main id="board"><div class="bar"><h2>해킹 피해 사례 <small id="total"></small></h2><small id="stamp"></small></div>
+<p>사고 시작일 기준 · 날짜가 없는 사례는 연도에서 ‘정보 없음’을 선택하세요. 항목을 누르면 신고 정보와 원문을 볼 수 있습니다.</p>
+<form><input type="search" aria-label="검색" placeholder="기관명, 국가, 피해 유형 검색"><select aria-label="연도"><option value="">전체 연도</option></select><select aria-label="월"><option value="">전체 월</option></select><select aria-label="일"><option value="">전체 일</option></select><button>초기화</button></form>
+<div class="head">사고일<span>피해 기관</span><span>피해 유형</span><span>국가</span><span>대처 유형</span></div><div id="list">자료를 불러오는 중입니다.</div><nav><button id="prev">← 이전</button>　<span id="page"></span>　<button id="next">다음 →</button></nav></main>
+<footer id="policy"><div>자료 기준 · 미국 워싱턴주 법무장관실 / 영국 NHS England<br>미국 자료는 워싱턴주 주민의 피해 신고 기준이며 기관 소재지와 다를 수 있습니다. 사고일 미상은 신고일로 수집 범위를 판단합니다.<br>미국 신고 자료는 매일 조회합니다. 신고와 공개까지 시차가 있으며 전 세계 사고 전체를 포함하지 않습니다.</div><a href="#">맨 위로 ↑</a></footer>
+<script src="data.js"></script><script>
+const c=document.querySelector('canvas'),ctx=c.getContext('2d'),reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches
+function frame(t){
+ctx.clearRect(0,0,900,900)
+let a=reduceMotion?0:t*.00017+scrollY*.002
+for(let i=0;i<136;i++){
+let u=i*Math.PI/68
+ctx.beginPath()
+for(let j=0;j<=88;j++){
+let v=j*Math.PI/44,r=265+108*Math.cos(v)+28*Math.sin(5*u+a*4),x=r*Math.cos(u+a),y=r*Math.sin(u+a),z=108*Math.sin(v)
+let X=450+x*.85+y*.32+z*.42,Y=450-x*.52+y*.52+z*.68
+j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}
+ctx.strokeStyle='rgba(178,255,28,'+(.48+.38*Math.cos(u+a))+')';ctx.lineWidth=1.7;ctx.stroke()}
+if(!reduceMotion&&scrollY<innerHeight)requestAnimationFrame(frame);else running=false}
+let running=true;frame(0);onscroll=()=>{if(!running&&!reduceMotion&&scrollY<innerHeight){running=true;requestAnimationFrame(frame)}}
+const $=id=>document.getElementById(id),none='정보 없음',f=document.querySelector('form'),[q,y,m,d]=f.elements
+if(!window.archive){$('list').textContent='자료를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';throw Error('archive')}
+const {rows,end}=window.archive
+$('stamp').textContent='2020.01.01 — '+end.replaceAll('-','.')
+for(let i=+end.slice(0,4);i>=2020;i--)y.add(new Option(i+'년',i))
+y.add(new Option(none,'?'))
+for(let i=1;i<=31;i++){let n=String(i).padStart(2,'0');if(i<=12)m.add(new Option(i+'월',n));d.add(new Option(i+'일',n))}
+rows.push(['2024-06-03','Synnovis','Ransomware',null,'2024-06-14'])
+let data=rows.map(([date,name,type,id,report,count])=>({date,name:name||none,type:({Phishing:'피싱',Malware:'악성코드',Ransomware:'랜섬웨어',Skimmers:'카드 스키밍',Other:'기타 사이버 공격'})[type]||none,id,report,count,country:id?'미국':'영국',action:id?'당국 신고':'타 병원 진료 지원'})).sort((a,b)=>(b.date||'').localeCompare(a.date||''))
+let p=0
+function show(){
+let result=data.filter(r=>(y.value==='?'?!r.date:(!y.value||r.date?.startsWith(y.value))&&(!m.value||r.date?.slice(5,7)===m.value)&&(!d.value||r.date?.endsWith(d.value)))&&[r.name,r.country,r.type].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
+$('total').textContent=result.length.toLocaleString()+'건'
+$('list').textContent=result.length?'':'일치하는 기록이 없습니다.'
+for(let r of result.slice(p*15,p*15+15)){
+let e=document.createElement('details')
+e.innerHTML='<summary><time></time><span></span><em></em><span></span><span></span><b>＋</b></summary><p><span></span><br><a target="_blank" rel="noopener"></a></p>'
+;[r.date||none,r.name,r.type,r.country,r.action].forEach((v,i)=>e.firstChild.children[i].textContent=v)
+e.querySelector('p span').textContent=r.id?'워싱턴주 신고일 '+r.report+' · 피해 주민 '+(r.count?Number(r.count).toLocaleString()+'명':none)+' · 기술적 대응 '+none:'혈액 검사 서비스 차질로 긴급 수술을 다른 병원에서 받을 수 있도록 조정했습니다. 발표일 '+r.report
+let a=e.querySelector('a');a.textContent=r.id?'워싱턴주 공식 신고 기록 ↗':'NHS 공식 발표 ↗'
+a.href=r.id?'https://data.wa.gov/resource/sb4j-ca4h.json?id='+encodeURIComponent(r.id):'https://www.england.nhs.uk/london/2024/06/14/update-on-cyber-incident-clinical-impact-in-south-east-london-friday-14-june-2024/'
+$('list').append(e)}
+$('page').textContent=(result.length?p+1:0)+' / '+Math.ceil(result.length/15)
+$('prev').disabled=!p;$('next').disabled=(p+1)*15>=result.length}
+f.oninput=()=>{p=0;m.disabled=d.disabled=y.value==='?';if(m.disabled)m.value=d.value='';show()}
+f.onsubmit=e=>{e.preventDefault();if(e.submitter&&document.activeElement!==q)f.reset();f.oninput()}
+for(let id of ['prev','next'])$(id).onclick=()=>{p+=id==='next'?1:-1;show();$('board').scrollIntoView()}
+show()
+</script></html>
