@@ -1,10 +1,11 @@
+import {collectKorea} from './korea.mjs'
 import fs from 'node:fs'
 const end=new Date(Date.now()+32400000).toISOString().slice(0,10)
 const read=s=>JSON.parse(s.replace(/^window\.archive=/,''))
 const sources=[],extra=JSON.parse(fs.readFileSync('history.json'))
 let snapshot=read(fs.readFileSync('data.js','utf8')),rows=snapshot.rows
 async function get(url){
- const r=await fetch(url,{signal:AbortSignal.timeout(18000)})
+ const r=await fetch(url,{signal:AbortSignal.timeout(22000),headers:{Accept:'text/html, application/rss+xml, application/json;q=0.9, */*;q=0.8'}})
  if(!r.ok||new URL(r.url).hostname.replace(/^www\./,'')!==new URL(url).hostname.replace(/^www\./,''))throw Error('HTTP '+r.status)
  return r.text()
 }
@@ -13,6 +14,7 @@ const norm=u=>u.replace(/([?&])(?:utm_[^&]+|input=[^&]+|section=[^&]+)/g,'').rep
 const known=new Set(extra.flatMap(x=>[x[4],...(x[8]||[]).map(l=>l[0])]).map(norm))
 const compact=t=>t.toLowerCase().replace(/\[[^\]]+\]|\(종합[^)]*\)|[\s\p{P}]/gu,'')
 function add(x){
+ if(x[1]==='개인정보 유출 사업자 16곳')return
  if(!x[4]?.startsWith('https://')||!x[5]||x[5]<'2020-01-01'||x[5]>end)return
  let found=extra.find(r=>norm(r[4])===norm(x[4])&&r[1]===x[1])
  if(!found&&!known.has(norm(x[4]))){
@@ -37,17 +39,6 @@ await run('이전 기록',async()=>{
 const clean=s=>s.replace(/<!\[CDATA\[|\]\]>/g,'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#0?39;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim()
 const date=s=>new Date(s).toISOString().slice(0,10)
 async function verify(url){try{let s=await get(url);return s.length>1200&&/<h1|<article|og:title/i.test(s)&&!/not found|access denied|페이지를 찾을 수/i.test(s.match(/<title>[^<]+/i)?.[0]||'')}catch{return false}}
-async function korea(){
- let s=await Promise.allSettled(['https://www.pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000&searchCnd=0&searchWrd=%EC%9C%A0%EC%B6%9C&pageIndex=1','https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000','https://www.pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000'].map(async url=>{
- let html=await get(url)
- if(!html.includes('nttId='))throw Error('empty')
- return html
-})).then(results=>results.map(x=>x.value||'').join('\n'))
- if(!s.includes('nttId='))throw Error('목록 없음')
- for(let m of s.matchAll(/nttId=(\d+)">\s*([^<]+)[\s\S]{0,500}?<td>(20\d\d-\d\d-\d\d)<\/td>/g)){
- let title=clean(m[2]),url='https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId='+m[1]
- if(!known.has(url)&&/유출/.test(title)&&/과징금|제재|처분 의결/.test(title)&&!/분석|예방|통계/.test(title)&&await verify(url))add([null,title,'개인정보 유출','대한민국',url,m[3],'당국 제재'])
- }}
 async function singapore(){
  let s=(await get('https://www.pdpc.gov.sg/all-commissions-decisions')).replaceAll('\\','')
  let links=[...s.matchAll(/"url":"(\/organisations\/regulations-decisions\/enforcement-decisions\/breach-of-the-protection-obligation-by-[a-z0-9-]+)"/g)]
@@ -83,7 +74,7 @@ await Promise.all([run('워싱턴주',async()=>{
  let fresh=d.filter(x=>x.databreachcause==='Cyberattack'&&x.id&&x.datesubmitted?.slice(0,10)<=end&&(x.datestart||x.datesubmitted)>='2020'&&(x.datestart||x.datesubmitted).slice(0,10)<=end).map(x=>[x.datestart?.slice(0,10),x.name,x.cyberattacktype,x.id,x.datesubmitted.slice(0,10),x.washingtoniansaffected])
  if(fresh.length<900)throw Error('Incomplete feed')
  rows=fresh
-}),run('개인정보위',korea),run('싱가포르 PDPC',singapore),run('보안뉴스',()=>news('https://cdn.boannews.com/rss/gn_rss_allArticle.xml')),run('BleepingComputer',()=>news('https://www.bleepingcomputer.com/feed/'))])
+}),collectKorea({get,add,run,clean,known,date,locate,end}),run('싱가포르 PDPC',singapore),run('보안뉴스',()=>news('https://cdn.boannews.com/rss/gn_rss_allArticle.xml')),run('BleepingComputer',()=>news('https://www.bleepingcomputer.com/feed/'))])
 if(!sources.includes('이전 기록')||sources.length<2)throw Error('Keep last deployment')
 console.log(sources,rows.length,extra.length)
 fs.writeFileSync('data.js','window.archive='+JSON.stringify({end,rows,extra,sources:sources.slice(1)}))
