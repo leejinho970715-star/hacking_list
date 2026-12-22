@@ -21,7 +21,11 @@ const clean=s=>s.replace(/<!\[CDATA\[|\]\]>/g,'').replace(/<[^>]*>/g,' ').replac
 const date=s=>new Date(s).toISOString().slice(0,10)
 async function verify(url){try{let s=await get(url);return s.length>1200&&/<h1|<article|og:title/i.test(s)&&!/not found|access denied|페이지를 찾을 수/i.test(s.match(/<title>[^<]+/i)?.[0]||'')}catch{return false}}
 async function korea(){
- let s=await get('https://www.pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000&searchCnd=0&searchWrd=%EC%9C%A0%EC%B6%9C&pageIndex=1')
+ let s=await Promise.allSettled(['https://www.pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000&searchCnd=0&searchWrd=%EC%9C%A0%EC%B6%9C&pageIndex=1','https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000','https://www.pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000'].map(async url=>{
+ let html=await get(url)
+ if(!html.includes('nttId='))throw Error('empty')
+ return html
+})).then(results=>results.map(x=>x.value||'').join('\n'))
  if(!s.includes('nttId='))throw Error('목록 없음')
  for(let m of s.matchAll(/nttId=(\d+)">\s*([^<]+)[\s\S]{0,500}?<td>(20\d\d-\d\d-\d\d)<\/td>/g)){
  let title=clean(m[2]),url='https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId='+m[1]
