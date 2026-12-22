@@ -14,7 +14,8 @@ const norm=u=>u.replace(/([?&])(?:utm_[^&]+|input=[^&]+|section=[^&]+)/g,'').rep
 const known=new Set(extra.flatMap(x=>[x[4],...(x[8]||[]).map(l=>l[0])]).map(norm))
 const compact=t=>t.toLowerCase().replace(/\[[^\]]+\]|\(종합[^)]*\)|[\s\p{P}]/gu,'')
 function add(x){
- if(x[1]==='개인정보 유출 사업자 16곳')return
+ if(x[1]==='개인정보 유출 사업자 16곳'||/한화오션 거제.*압수수색/.test(x[1]))return
+ if(!x[3]&&/수자원공사|소노스테이션/.test(x[1]))x[3]='대한민국'
  if(!x[4]?.startsWith('https://')||!x[5]||x[5]<'2020-01-01'||x[5]>end)return
  let found=extra.find(r=>norm(r[4])===norm(x[4])&&r[1]===x[1])
  if(!found&&!known.has(norm(x[4]))){

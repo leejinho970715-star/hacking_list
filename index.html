@@ -84,13 +84,39 @@ nav{display:flex;justify-content:space-between;margin:26px 0;align-items:center}
 footer{font-size:13px}.bar{gap:0}footer .helix{transform:none}
 }
 @media(prefers-reduced-motion:reduce){#intro{height:auto}#intro>div{position:static;height:58svh}#lens{display:none}}
-</style>
+footer .helix{display:block;flex:0 0 132px;width:132px;height:124px;overflow:visible;transform:none;margin:0 8px}
+footer .helix i{left:10%;width:80%;top:27%;height:46%}
+footer{overflow:visible;align-items:center;padding-block:44px;row-gap:22px}
+footer>div:first-child{flex:1 1 620px}
+#topics{--gap:clamp(14px,1.6vw,30px);--slide:calc((90vw - var(--gap)*2)/3);padding-bottom:clamp(60px,9vw,160px)}
+#rail{gap:var(--gap);padding-bottom:12px;scrollbar-width:none;scroll-behavior:auto;overscroll-behavior-x:contain;position:relative;cursor:grab;touch-action:pan-x pan-y pinch-zoom;user-select:none}
+#rail::-webkit-scrollbar{display:none}
+#rail button{flex:0 0 var(--slide);aspect-ratio:.94;scroll-snap-stop:always;padding:clamp(18px,2.1vw,42px);color:#fff;transition:transform .36s,border-color .36s;align-items:flex-start;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;min-width:0;background:radial-gradient(ellipse at 55% 50%,#243318,#10130f 68%);border:1px solid #30372d}
+#rail button:before{inset:-20%;opacity:.38;transform:rotate(-28deg) scaleY(.58);mask-image:radial-gradient(#0006,transparent 68%)}
+#rail button:is(:hover,:focus-visible){background:radial-gradient(ellipse at 50% 46%,#3d551d,#10140e 70%);border-color:var(--g);color:var(--g);transform:translateY(-5px)}
+#rail button span{justify-self:start;font-size:clamp(12px,1vw,17px);color:#ceef9c;border-color:#baff2344;padding:6px 12px}
+#rail button strong{display:flex;justify-content:space-between;gap:6px;font-size:clamp(21px,2.22vw,52px);width:100%;letter-spacing:-.055em}
+#rail button strong:after{content:'↗';color:var(--g)}
+.asset3d{width:69%;aspect-ratio:1;justify-self:center;align-self:center;pointer-events:none;background:url('cyber.png') var(--pos)/400% 200% no-repeat;filter:drop-shadow(0 14px 15px #0009);transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+#rail button:is(:hover,:focus-visible) .asset3d{transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+#rail.drag{scroll-snap-type:none}#rail.drag button{cursor:grabbing;transform:none}
+.slider-nav,.indicators{display:flex;align-items:center;justify-content:center}
+.slider-nav{gap:12px;padding:14px 5vw 0}
+.slider-nav button{background:none;border:1px solid #ffffff36;color:white;width:44px;height:44px;border-radius:50%;padding:0;font:18px Arial}
+.slider-nav button:hover{border-color:var(--g);color:var(--g)}
+.indicators button{width:28px;height:42px;border:0;display:grid;place-items:center}
+.indicators button:before{content:'';height:7px;width:7px;background:#63705b;border-radius:12px;transition:width .25s}
+.indicators button[aria-current=true]:before{width:24px;background:var(--g);box-shadow:0 0 10px #baff2355}
+#motionToggle{font-size:14px}
+@media(max-width:1000px){#topics{--slide:calc((90vw - var(--gap))/2)}#rail button{padding:22px;border-radius:24px}#rail button strong{font-size:clamp(22px,3.4vw,34px)}}
+@media(max-width:610px){#topics{--slide:min(80vw,355px)}#topics h2{font-size:clamp(28px,7.5vw,40px);margin-bottom:18px}#rail button{padding:19px;aspect-ratio:.97}#rail button strong{font-size:clamp(22px,6.2vw,29px)}.slider-nav{gap:5px;padding-inline:2vw}.slider-nav>button{width:37px;height:37px}.indicators button{width:clamp(19px,5.5vw,26px)}.indicators button[aria-current=true]:before{width:17px}footer .helix{flex-basis:116px;width:116px;height:110px}}
+@media(prefers-reduced-motion:reduce){.asset3d{transform:none!important}}</style>
 <header><strong><img alt="" src="mark.svg"> HAXLAB</strong><a href="#topics">피해 유형</a><a href="#board">사고 기록</a><a href="#policy">자료 기준 ↗</a></header>
 <section><canvas width="900" height="900" aria-hidden="true"></canvas><div id="lens"></div>
 <div class="lead"><div><span>한국과 세계의 해킹 피해를</span></div><div><span>공식 발표와 보도로 확인합니다.</span></div></div>
 <h1><span>HAXLAB</span></h1><a href="#board">사고 기록 바로가기 ↓</a></section>
 <div id="intro"><div><span>하나의 사건을 다룬</span><span>여러 보도와 조사 결과를</span><span><b>한곳에서 확인하세요.</b></span></div></div>
-<div id="topics"><h2><small>01　/　INCIDENT TYPES</small>피해 유형별로 보기</h2><div id="rail"></div></div>
+<div id="topics"><h2><small>01　/　INCIDENT TYPES</small>피해 유형별로 보기</h2><div id="rail" role="region" aria-label="피해 유형" aria-roledescription="슬라이드"></div><div class="slider-nav"><button id="backSlide" aria-label="이전 유형">←</button><div class="indicators" id="dots"></div><button id="nextSlide" aria-label="다음 유형">→</button><button id="motionToggle" aria-label="자동 재생 일시정지">Ⅱ</button></div></div>
 <main id="board"><div class="bar"><h2>해킹 피해 사례 <small id="total"></small></h2><div class="helix" aria-hidden="true"></div><small id="stamp"></small></div>
 <div id="scope"><button id="home">대한민국</button><button id="global">전 세계</button></div>
 <p>기본 조회는 사고일을 사용하며, 미상인 경우 발표일 또는 자료 등록일을 사용합니다.<br>기록을 열면 원문과 날짜 구분을 확인할 수 있습니다.</p>
@@ -143,11 +169,82 @@ let data=rows.map(([date,name,type,id,report,count])=>({date,name:name||none,typ
 for(let [date,name,type,country,url,report,action,ref,links=[]] of window.archive.extra||[])data.push({date,name:name||none,type:type||none,country:country||none,url,report,action:action||none,ref,links})
 const co=$('country'),ty=$('kind'),basis=$('basis')
 for(let [el,key] of [[co,'country'],[ty,'type']])for(let v of [...new Set(data.map(r=>r[key]))].sort((a,b)=>a.localeCompare(b,'ko')))el.add(new Option(v,v))
-for(let t of ['개인정보 유출','랜섬웨어','데이터 탈취','시스템 침해','서비스 장애','가상자산 피해','피싱']){
-let el=document.createElement('button')
-el.innerHTML='<span>전 세계 · '+data.filter(r=>r.type===t).length+'건</span><strong>'+t+' ↗</strong>'
-el.onclick=()=>{f.reset();co.value='';ty.value=t;f.oninput();$('board').scrollIntoView()}
-$('rail').append(el)}
+const topics=['개인정보 유출','랜섬웨어','데이터 탈취','시스템 침해','서비스 장애','가상자산 피해','피싱','디도스']
+const rail=$('rail'),dots=$('dots'),toggle=$('motionToggle'),count=topics.length
+function card(i,clone=false){
+ let t=topics[i],el=document.createElement('button')
+ el.type='button'
+ el.innerHTML='<span>전 세계 · '+data.filter(r=>r.type===t).length+'건</span><i aria-hidden="true" class="asset3d" style="--pos:'+(i%4*100/3)+'% '+(i>3?100:0)+'%"></i><strong>'+t+'</strong>'
+ el.setAttribute('aria-label',t+' 사건 보기')
+ if(clone){el.tabIndex=-1;el.setAttribute('aria-hidden','true')}
+ el.onclick=()=>{if(dragged)return;f.reset();co.value='';ty.value=t;f.oninput();$('board').scrollIntoView()}
+ rail.append(el)
+}
+for(let i=0;i<count;i++){
+ card(i)
+ let dot=document.createElement('button')
+ dot.setAttribute('aria-label',(i+1)+'번째 유형 · '+topics[i])
+ dot.onclick=()=>go(i)
+ dots.append(dot)
+}
+for(let i=0;i<4;i++)card(i,true)
+let active=0,timer,settling,visible=false,hover=false,paused=reduceMotion,held=false,dragged=false,drag=null
+function step(){return rail.children[1].offsetLeft-rail.children[0].offsetLeft}
+function offset(n){return rail.children[n].offsetLeft-rail.children[0].offsetLeft}
+function display(n){
+ active=(n+count)%count
+ Array.from(dots.children).forEach((b,i)=>b.setAttribute('aria-current',String(i===active)))
+}
+function play(){
+ clearTimeout(timer)
+ toggle.textContent=paused?'▶':'Ⅱ'
+ toggle.setAttribute('aria-label',paused?'자동 재생 시작':'자동 재생 일시정지')
+ if(!visible||paused||hover||held||document.hidden||rail.matches(':focus-within'))return
+ timer=setTimeout(()=>go(active+1),4300)
+}
+function go(n){
+ clearTimeout(timer)
+ if(n<0){rail.scrollTo({left:offset(count),behavior:'instant'});n=count-1}
+ if(n>count)n=0
+ display(n)
+ rail.scrollTo({left:offset(n),behavior:reduceMotion?'instant':'smooth'})
+ play()
+}
+function settle(){
+ if(held)return
+ let n=Math.round(rail.scrollLeft/step())
+ if(n>=count)rail.scrollTo({left:offset(n%count),behavior:'instant'})
+ display(n);play()
+}
+rail.addEventListener('scroll',()=>{clearTimeout(timer);clearTimeout(settling);settling=setTimeout(settle,140)},{passive:true})
+$('backSlide').onclick=()=>go(active-1)
+$('nextSlide').onclick=()=>go(active+1)
+toggle.onclick=()=>{paused=!paused;play()}
+rail.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1));rail.children[active].focus({preventScroll:true})}}
+rail.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;play()}})
+rail.addEventListener('pointerleave',()=>{hover=false;play()})
+rail.addEventListener('pointerdown',e=>{held=true;dragged=false;play();if(e.pointerType==='mouse')drag={x:e.clientX,index:active,pos:rail.scrollLeft}})
+rail.addEventListener('pointermove',e=>{
+ if(!drag||!held)return
+ let dx=e.clientX-drag.x
+ if(Math.abs(dx)>6&&!dragged){rail.setPointerCapture(e.pointerId);rail.classList.add('drag');dragged=true}
+ if(dragged)rail.scrollLeft=drag.pos-dx
+})
+function release(e){
+ if(!held)return
+ held=false
+ if(drag&&dragged){rail.classList.remove('drag');go(drag.index+Math.sign(drag.x-e.clientX))}
+ drag=null;setTimeout(()=>{dragged=false},60);play()
+}
+addEventListener('pointerup',release)
+addEventListener('pointercancel',release)
+rail.addEventListener('focusin',play)
+rail.addEventListener('focusout',()=>setTimeout(play,0))
+document.addEventListener('visibilitychange',play)
+new ResizeObserver(()=>{rail.scrollLeft=offset(active)}).observe(rail)
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;play()},{threshold:.25}).observe(rail)
+display(0);play()
+
 const korea='대한민국'
 if(data.some(r=>r.country===korea))co.value=korea
 $('feeds').textContent='최근 조회 성공 · '+(window.archive.sources||['워싱턴주']).join(' / ')
